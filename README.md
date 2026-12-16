@@ -4,8 +4,6 @@ Türkçe ürün yorumlarını inceleyen, duygusunu tahmin eden ve yeni yorum met
 
 **Hazırlayanlar:** Esma Nur Cömert, İrem Nur Kaymaz
 
-**Sunum:** [metinmadenciligisunum.pdf](metinmadenciligisunum.pdf)
-
 ## Neler var?
 
 - **Kelime analizi:** Olumlu ve olumsuz yorumlarda en sık geçen kelimeler, TF-IDF skorları, ikili kelime grupları ve kelime bulutları
