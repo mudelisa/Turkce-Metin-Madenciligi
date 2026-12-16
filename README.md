@@ -25,7 +25,7 @@ PyQt5 arayüzü ve Selenium ile hazırlanan panel. Kategori ve yıldız puanlar�
 |---|---|
 | ![Olumlu kelime sıklıkları](docs/kelime-frekans-pozitif.png) | ![Olumsuz kelime sıklıkları](docs/kelime-frekans-negatif.png) |
 
-> Kelime bulutu görsellerinde küfürler çıkarılmıştır.
+
 
 ## Sonuçlar
 
