@@ -1,8 +1,6 @@
 # E-Ticaret Yorumlarının Duygu Analizi ve Yorum Üretimi
 
-Türkçe ürün yorumlarını inceleyen, duygusunu tahmin eden ve yeni yorum metni üreten Python projesi. Metin madenciliği dersi için birlikte hazırladık.
-
-**Hazırlayanlar:** Esma Nur Cömert, İrem Nur Kaymaz
+Türkçe ürün yorumlarını inceleyen, duygusunu tahmin eden ve yeni yorum metni üreten Python projesi. Metin madenciliği dersi için sınıf arkadaşımla birlikte hazırladık.
 
 ## Neler var?
 
