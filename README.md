@@ -1,68 +1,66 @@
-# E-Ticaret Yorumlarının Duygu Analizi ve Yorum Üretimi
+# Sentiment Analysis and Review Generation for Turkish E-Commerce Reviews
 
-Türkçe ürün yorumlarını inceleyen, duygusunu tahmin eden ve yeni yorum metni üreten Python projesi. Metin madenciliği dersi için sınıf arkadaşımla birlikte hazırladık.
+A Python project that analyzes Turkish product reviews, predicts their sentiment and generates new review text. I built it together with a classmate for our text mining course.
 
-## Neler var?
+## What it does
 
-- **Kelime analizi:** Olumlu ve olumsuz yorumlarda en sık geçen kelimeler, TF-IDF skorları, ikili kelime grupları ve kelime bulutları
-- **Duygu analizi:** TF-IDF ile Logistic Regression ve Naive Bayes karşılaştırması, ayrıca çift yönlü LSTM modeli
-- **Olumsuzluk işleme:** "güzel değil" gibi ifadeler `notgüzel` biçiminde tek kelimeye çevrilir, böylece model olumsuzluğu ayrı bir kelime olarak görür
-- **Metin üretimi:** Karakter düzeyinde çalışan GRU modeliyle olumlu veya olumsuz yorum üretme
+- **Word analysis:** Most frequent words in positive and negative reviews, TF-IDF scores, bigrams and word clouds
+- **Sentiment analysis:** Comparison of Logistic Regression and Naive Bayes with TF-IDF, plus a bidirectional LSTM model
+- **Negation handling:** Phrases such as "güzel değil" (not nice) are merged into a single token, `notgüzel`, so the model treats the negation as a separate word
+- **Text generation:** Generates positive or negative reviews with a character-level GRU model
 
-## Yorum paneli
+## Review panel
 
-PyQt5 arayüzü ve Selenium ile hazırlanan panel. Kategori ve yıldız puanlarına göre yorum metni üretir.
+A panel built with PyQt5 and Selenium. It generates review text based on the product category and star rating. The interface is in Turkish.
 
-![E-Ticaret Akıllı Yorum Paneli](docs/yorum-paneli.png)
+![Review panel](docs/yorum-paneli.png)
 
-## Kelime bulutları
+## Word clouds
 
-| Olumlu yorumlar | Olumsuz yorumlar |
+| Positive reviews | Negative reviews |
 |---|---|
-| ![Olumlu yorumlar](docs/kelime-bulutu-pozitif.png) | ![Olumsuz yorumlar](docs/kelime-bulutu-negatif.png) |
+| ![Positive reviews](docs/kelime-bulutu-pozitif.png) | ![Negative reviews](docs/kelime-bulutu-negatif.png) |
 
-| Olumlu yorumlarda sık kelimeler | Olumsuz yorumlarda sık kelimeler |
+| Frequent words in positive reviews | Frequent words in negative reviews |
 |---|---|
-| ![Olumlu kelime sıklıkları](docs/kelime-frekans-pozitif.png) | ![Olumsuz kelime sıklıkları](docs/kelime-frekans-negatif.png) |
+| ![Word frequencies in positive reviews](docs/kelime-frekans-pozitif.png) | ![Word frequencies in negative reviews](docs/kelime-frekans-negatif.png) |
 
+## Results
 
+The dataset has 19,023 reviews: 13,729 positive and 5,294 negative. 20% of the data was kept for testing.
 
-## Sonuçlar
-
-Veri setinde 19.023 yorum var: 13.729 olumlu, 5.294 olumsuz. Verinin %20'si test için ayrıldı.
-
-| Model | Doğruluk | Olumsuz yorumları yakalama (recall) | Olumlu yorumları yakalama (recall) |
+| Model | Accuracy | Recall (negative reviews) | Recall (positive reviews) |
 |---|---|---|---|
-| Logistic Regression | %92,56 | %92 | %93 |
-| Naive Bayes | %90,59 | %67 | %99 |
-| Çift yönlü LSTM | %92,83 (doğrulama) | - | - |
+| Logistic Regression | 92.56% | 92% | 93% |
+| Naive Bayes | 90.59% | 67% | 99% |
+| Bidirectional LSTM | 92.83% (validation) | - | - |
 
-Naive Bayes olumlu yorumlarda en yüksek yakalama oranına sahip. Logistic Regression iki sınıfta da dengeli sonuç veriyor.
+Naive Bayes has the highest recall on positive reviews. Logistic Regression gives balanced results on both classes.
 
-## Dosyalar
+## Files
 
-| Dosya | Ne yapar? |
+| File | Purpose |
 |---|---|
-| `ai/preprocessing.py` | Temizlik, gereksiz kelimeler ve olumsuzluk işleme |
-| `ai/text_mining.py` | Kelime analizi ve grafikler |
-| `ai/sentiment_analysis.py` | Logistic Regression ve Naive Bayes |
-| `ai/sentiment_ltsm.py`, `ai/predict_ltsm.py` | LSTM eğitimi ve tahmini |
-| `ai/train_pozitif.py`, `ai/train_negatif.py` | Metin üretme modellerinin eğitimi |
-| `ai/TFmodel.py`, `ai/prediction.py` | GRU modeli ve yorum üretimi |
+| `ai/preprocessing.py` | Cleaning, stop words and negation handling |
+| `ai/text_mining.py` | Word analysis and charts |
+| `ai/sentiment_analysis.py` | Logistic Regression and Naive Bayes |
+| `ai/sentiment_ltsm.py`, `ai/predict_ltsm.py` | LSTM training and prediction |
+| `ai/train_pozitif.py`, `ai/train_negatif.py` | Training of the text generation models |
+| `ai/TFmodel.py`, `ai/prediction.py` | GRU model and review generation |
 
-## Çalıştırma
+## Running the project
 
-Python 3.10 ile hazırlandı.
+Built with Python 3.10.
 
-1. Kütüphaneleri ve Türkçe kelime listesini kurun:
+1. Install the libraries and the Turkish stop word list:
 
    ```bash
    pip install -r requirements.txt
    python -c "import nltk; nltk.download('stopwords')"
    ```
 
-2. `Index`, `Yorum` ve `Duygu` (1 olumlu, 0 olumsuz) sütunları olan veri setini ana klasöre `dataset.csv` adıyla koyun. Veri seti depoda yer almaz.
-3. Komutları ana klasörden çalıştırın:
+2. Put a dataset with the columns `Index`, `Yorum` (review) and `Duygu` (sentiment: 1 positive, 0 negative) in the main folder as `dataset.csv`. The dataset is not included in this repository.
+3. Run the commands from the main folder:
 
    ```bash
    python ai/text_mining.py
@@ -70,4 +68,4 @@ Python 3.10 ile hazırlandı.
    python ai/sentiment_ltsm.py
    ```
 
-Yorum üretmek için önce `train_pozitif.py` ve `train_negatif.py`, sonra `prediction.py` çalıştırılmalıdır. Eğitilmiş modeller boyutları nedeniyle depoda yer almaz.
+To generate reviews, run `train_pozitif.py` and `train_negatif.py` first, then `prediction.py`. The trained models are not included because of their size.
